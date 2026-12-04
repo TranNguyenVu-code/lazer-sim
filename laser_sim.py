@@ -23,7 +23,10 @@ Nguồn thông số:
 from dataclasses import dataclass, field
 from pathlib import Path
 import numpy as np
-from scipy.special import erf
+import math
+
+# Hàm lỗi erf cho mảng numpy, dùng math.erf của Python (không cần cài scipy).
+erf = np.vectorize(math.erf, otypes=[float])
 
 # ----------------------------------------------------------------------------
 # 1. Số liệu quang học
@@ -377,7 +380,7 @@ DATA_SOURCES = [
     ("Hấp thụ của máu (80% oxy)", "3,16 / 3,96 / 4,19 / 3,04 cm⁻¹ tại 694 / 755 / 800 / 1064 nm", "SN04"),
     ("Tỉ lệ máu trong trung bì", "2%", "SN04"),
     ("Hấp thụ nền khác của trung bì (tổng theo SN04)", "0,25 cm⁻¹ (694–800 nm); 0,35 cm⁻¹ (1064 nm), tách phần nước từ dataset", "SN04"),
-    ("Hấp thụ nước trong dataset tại các bước sóng laser", " / ".join(f"{water_mua(lam):.4f}" for lam in LASERS.values()) + " cm⁻¹ (694 / 755 / 800 / 1064 nm)", "HQ73, OMLC"),
+    ("Hấp thụ nước trong dataset tại các bước sóng laser", " / ".join(f"{water_mua(lam):.4f}".replace(".", ",") for lam in LASERS.values()) + " cm⁻¹ (694 / 755 / 800 / 1064 nm)", "HQ73, OMLC"),
     ("Melanin trung bình của nang lông trong trung bì", "0,5 cm⁻¹ tại 694 nm", "SN04"),
     ("Hấp thụ của melanin hành lông", "35 cm⁻¹ tại 694 nm", "SN04"),
     ("Tán xạ và hệ số dị hướng", "μs = 250·(577/λ) cm⁻¹; g = 0,85", "SN04"),
